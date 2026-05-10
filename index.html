@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la mejor Mamá 💖</title>
+    <style>
+        :root {
+            --color-bg: #fdf2f8;
+            --color-envelope: #f472b6;
+            --color-envelope-dark: #db2777;
+            --color-paper: #ffffff;
+            --color-text: #4a044e;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--color-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedor del sobre */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--color-envelope);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Solapa del sobre */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 110px solid var(--color-envelope-dark);
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: transform 0.5s 0.3s;
+        }
+
+        /* Lados del sobre */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            width: 0;
+            height: 0;
+            border-top: 100px solid transparent;
+            border-right: 150px solid var(--color-envelope);
+            border-bottom: 100px solid var(--color-envelope);
+            border-left: 150px solid var(--color-envelope);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* La carta (papel interno) */
+        .paper {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 270px;
+            height: 180px;
+            background: var(--color-paper);
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            transition: transform 0.5s, bottom 0.5s;
+            z-index: 1;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        .paper p {
+            font-size: 1.1rem;
+            color: var(--color-text);
+            line-height: 1.5;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Corazón decorativo para abrir */
+        .heart {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background: #be185d;
+            z-index: 4;
+            transform: translate(-50%, -50%) rotate(45deg);
+            transition: transform 0.5s;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #be185d;
+            border-radius: 50%;
+        }
+
+        .heart:before { left: -15px; }
+        .heart:after { top: -15px; }
+
+        /* Animación cuando se abre */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .paper {
+            transform: translateY(-120px);
+            z-index: 3;
+            height: auto;
+            min-height: 200px;
+        }
+
+        .envelope-wrapper.open .heart {
+            opacity: 0;
+        }
+
+        /* Instrucciones en pantalla */
+        .instruction {
+            position: absolute;
+            bottom: 20%;
+            color: var(--color-envelope-dark);
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        /* Partículas de corazones */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: fly 3s linear forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-500px) scale(0); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instruction">Toca el sobre para abrirlo ✨</div>
+
+    <div class="envelope-wrapper" onclick="openEnvelope(this)">
+        <div class="envelope"></div>
+        <div class="paper">
+            <p>Te quiero mucho mamá, aunque no te lo diga siempre. 💖</p>
+            <p style="margin-top: 15px;">Gracias por ser la mejor mamá 💝💖💞</p>
+        </div>
+        <div class="heart"></div>
+    </div>
+
+    <script>
+        function openEnvelope(element) {
+            element.classList.toggle('open');
+            if(element.classList.contains('open')) {
+                createHearts();
+            }
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.className = 'particle';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '90vh';
+                    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 3000);
+                }, i * 150);
+            }
+        }
+    </script>
+</body>
+</html>
+
